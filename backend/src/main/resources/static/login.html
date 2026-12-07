@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CloudSpend Sentinel · Acceso</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F2747'/%3E%3Cpath d='M9 21a4 4 0 0 1 1-7.9A6 6 0 0 1 21.5 12 4.5 4.5 0 0 1 22 21z' fill='%2312B3A8'/%3E%3C/svg%3E">
+<style>
+:root{--navy:#0F2747;--navy2:#173660;--ink:#1B2A41;--muted:#6B7A90;--line:#E3E9F1;--teal:#12B3A8;--red:#D64545}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;min-height:100vh;display:grid;place-items:center;padding:24px;color:var(--ink);
+background:radial-gradient(800px 400px at 85% 0,rgba(18,179,168,.25),transparent 60%),linear-gradient(160deg,var(--navy),var(--navy2))}
+.box{width:100%;max-width:410px}
+.brand{display:flex;align-items:center;justify-content:center;gap:10px;color:#fff;font-weight:700;font-size:19px;line-height:1.1;margin-bottom:22px;text-decoration:none}
+.brand small{display:block;font-weight:400;font-size:10.5px;color:#8FA6C8;letter-spacing:.5px}
+.card{background:#fff;border-radius:18px;padding:28px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:#EEF2F8;border-radius:10px;padding:4px;margin-bottom:22px}
+.tabs button{border:0;background:none;padding:9px;border-radius:8px;font:inherit;font-weight:600;color:var(--muted);cursor:pointer}
+.tabs button.on{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(15,39,71,.15)}
+label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin:0 0 5px}
+input{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:9px;margin-bottom:14px;color:var(--ink)}
+input:focus{outline:2px solid rgba(18,179,168,.35);border-color:var(--teal)}
+.go{width:100%;border:0;border-radius:10px;background:var(--teal);color:#fff;font:inherit;font-weight:700;padding:12px;cursor:pointer;margin-top:4px}
+.go:hover{filter:brightness(.93)}.go:disabled{opacity:.6;cursor:wait}
+.err{background:#FDECEC;color:#8E2B2B;border:1px solid #F5C6C6;border-radius:9px;padding:10px 12px;font-size:13px;margin-bottom:14px}
+.hint{font-size:12px;color:var(--muted);margin:-8px 0 14px}.back{display:block;text-align:center;margin-top:18px;color:#9DB2D3;font-size:13px;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="box">
+  <a class="brand" href="index.html"><svg width="38" height="38" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#12B3A8" opacity=".2"/><path d="M9 21a4 4 0 0 1 1-7.9A6 6 0 0 1 21.5 12 4.5 4.5 0 0 1 22 21z" fill="#12B3A8"/></svg><span>CloudSpend<br>Sentinel<small>FINANZAS CLOUD</small></span></a>
+  <div class="card">
+    <div class="tabs"><button id="tI" class="on">Ingresar</button><button id="tR">Crear cuenta</button></div>
+    <div id="err" class="err" hidden></div>
+    <form id="fI"><label for="ci">Correo</label><input id="ci" type="email" autocomplete="username" required>
+      <label for="ki">Contraseña</label><input id="ki" type="password" autocomplete="current-password" required>
+      <button class="go" type="submit">Ingresar</button></form>
+    <form id="fR" hidden><label for="nr">Nombre</label><input id="nr" maxlength="100" autocomplete="name" required>
+      <label for="cr">Correo</label><input id="cr" type="email" autocomplete="username" required>
+      <label for="kr">Contraseña</label><input id="kr" type="password" minlength="8" maxlength="72" autocomplete="new-password" required>
+      <p class="hint">Mínimo 8 caracteres.</p>
+      <button class="go" type="submit">Crear cuenta</button></form>
+  </div>
+  <a class="back" href="index.html">← Volver al inicio</a>
+</div>
+<script>
+const API = location.port === '8080' ? '' : 'http://localhost:8080';
+const $ = s => document.querySelector(s);
+function vista(reg) {
+  $('#fI').hidden = reg; $('#fR').hidden = !reg;
+  $('#tI').classList.toggle('on', !reg); $('#tR').classList.toggle('on', reg);
+  $('#err').hidden = true; history.replaceState(null, '', reg ? '#registro' : '#ingresar');
+}
+$('#tI').onclick = () => vista(false); $('#tR').onclick = () => vista(true);
+vista(location.hash === '#registro');
+const error = m => { $('#err').textContent = m; $('#err').hidden = false; };
+
+async function ingresar(correo, clave) {
+  const r = await fetch(API + '/api/auth/login', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: new URLSearchParams({correo, clave})});
+  if (!r.ok) throw new Error('Correo o contraseña incorrectos.');
+  location.href = 'dashboard.html';
+}
+async function enviar(e, f) {
+  e.preventDefault(); $('#err').hidden = true;
+  const b = e.target.querySelector('button'); b.disabled = true;
+  try { await f(); }
+  catch (er) { error(er.message === 'Failed to fetch' ? 'No se pudo conectar con el servidor. Abre la aplicación desde http://localhost:8080' : er.message); b.disabled = false; }
+}
+$('#fI').onsubmit = e => enviar(e, () => ingresar($('#ci').value.trim(), $('#ki').value));
+$('#fR').onsubmit = e => enviar(e, async () => {
+  const correo = $('#cr').value.trim(), clave = $('#kr').value;
+  const r = await fetch(API + '/api/auth/registro', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({nombre: $('#nr').value, correo, clave})});
+  if (!r.ok) { let d = 'No se pudo crear la cuenta.'; try { d = (await r.json()).detail || d; } catch {} throw new Error(d); }
+  await ingresar(correo, clave);
+});
+</script>
+</body>
+</html>

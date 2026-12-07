@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CloudSpend Sentinel · Gestión</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F2747'/%3E%3Cpath d='M9 21a4 4 0 0 1 1-7.9A6 6 0 0 1 21.5 12 4.5 4.5 0 0 1 22 21z' fill='%2312B3A8'/%3E%3C/svg%3E">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<style>
+:root{--navy:#0F2747;--navy2:#173660;--ink:#1B2A41;--muted:#6B7A90;--bg:#F3F6FA;--card:#fff;--line:#E3E9F1;--teal:#12B3A8;--red:#D64545;--green:#1FA971;--orange:#E08A00}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+aside{background:linear-gradient(180deg,var(--navy),var(--navy2));color:#C9D6EA;padding:22px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:16px;margin-bottom:22px;line-height:1.1}
+.brand small{display:block;font-weight:400;font-size:11px;color:#8FA6C8;letter-spacing:.4px}
+a.nav{padding:10px 12px;border-radius:8px;font-weight:500;color:inherit;text-decoration:none}a.nav:hover{background:rgba(255,255,255,.06)}
+a.nav.on{background:rgba(18,179,168,.18);color:#fff;box-shadow:inset 3px 0 0 var(--teal)}
+.foot{margin-top:auto;font-size:11px;color:#7F96B8;line-height:1.5}
+main{padding:26px 30px 40px;max-width:1280px;width:100%}
+h1{font-size:23px;font-weight:700;letter-spacing:-.2px;margin-bottom:18px}
+select,input,button{font:inherit;border-radius:8px;border:1px solid var(--line);background:#fff;padding:8px 11px;color:var(--ink)}
+button{cursor:pointer}button.s{padding:5px 10px;font-size:12px;font-weight:600}button.ok{color:var(--green);border-color:#BFE6D5}button.no{color:var(--red);border-color:#F0C4C4}button:disabled{opacity:.5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 1px 2px rgba(15,39,71,.04);margin-bottom:14px}
+.fil{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}.fil label{color:var(--muted);font-size:12px}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;padding:0 8px 8px 0}
+td{padding:9px 8px 9px 0;border-top:1px solid var(--line);vertical-align:middle}td.r,th.r{text-align:right}
+.chip{color:#fff;font-size:10.5px;font-weight:700;border-radius:6px;padding:3px 7px;letter-spacing:.4px;white-space:nowrap}
+.tag{font-size:11px;border-radius:20px;padding:2px 8px;background:#EAF0F8;color:var(--navy2);font-weight:600}.tag.DEV,.tag.REVISADA,.tag.PENDIENTE{background:#FFF3DC;color:#9A6200}.tag.NUEVA{background:#E3EEFF;color:#1D55C4}.tag.DESCARTADA{background:#EEE;color:#666}.tag.APLICADA,.tag.OK{background:#DDF4EA;color:#14744D}.tag.EXC{background:#FDE5E5;color:#A32D2D}
+ul{list-style:none;padding:0}li{display:grid;grid-template-columns:auto 1fr auto;gap:14px;padding:13px 0;border-top:1px solid var(--line);align-items:start}li:first-child{border-top:0}
+li small{color:var(--muted);display:block;margin:2px 0}li p{color:#44536A;font-size:13px;margin-top:3px}.acc{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}.gr .card{margin:0;display:flex;flex-direction:column;gap:8px}.gr .sav{font-size:20px;font-weight:700;color:var(--green)}
+.bar{height:7px;background:#E9EEF5;border-radius:6px;overflow:hidden;min-width:70px}.bar i{display:block;height:100%;border-radius:6px}
+.pg{display:flex;gap:12px;align-items:center;justify-content:flex-end;margin-top:12px;color:var(--muted);font-size:13px}
+.none{color:var(--muted);padding:14px 0;text-align:center}.aviso{padding:14px 16px;border-radius:12px;background:#FDECEC;color:#8E2B2B;border:1px solid #F5C6C6;margin-bottom:14px}
+h2{font-size:15px;margin-bottom:6px}.ay{color:var(--muted);font-size:13px}
+.drop{display:block;border:2px dashed #B8C6DA;border-radius:12px;padding:26px;text-align:center;color:var(--muted);cursor:pointer;margin:10px 0 12px}.drop.ov{border-color:var(--teal);background:#EFFBFA}
+button.pri{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600;padding:9px 18px}
+.stats{display:flex;gap:24px;flex-wrap:wrap;margin:14px 0 6px}.stats b{display:block;font-size:22px}.stats span{font-size:12px;color:var(--muted)}
+details{margin-top:8px;font-size:13px}summary{cursor:pointer;color:var(--muted)}details table{margin-top:8px}
+.fm{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}.fm label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+button.dg{border-color:#F0C4C4;color:var(--red);font-weight:600}
+.chart{position:relative;height:270px}
+#toast{position:fixed;right:22px;bottom:22px;background:var(--navy);color:#fff;padding:12px 18px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.2);display:none;max-width:380px}#toast.err{background:var(--red)}
+@media(max-width:980px){.app{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}.brand{margin:0 12px 0 0}.foot{display:none}main{padding:18px}li{grid-template-columns:1fr}.acc{justify-content:flex-start}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="brand"><svg width="34" height="34" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#12B3A8" opacity=".18"/><path d="M9 21a4 4 0 0 1 1-7.9A6 6 0 0 1 21.5 12 4.5 4.5 0 0 1 22 21z" fill="#12B3A8"/></svg><div>CloudSpend<br>Sentinel<small>FINANZAS CLOUD</small></div></div>
+  <a class="nav" href="dashboard.html">Dashboard</a>
+  <a class="nav" data-v="importar" href="#importar">Importar datos</a>
+  <a class="nav" data-v="gastos" href="#gastos">Gastos</a>
+  <a class="nav" data-v="presupuestos" href="#presupuestos">Presupuestos</a>
+  <a class="nav" data-v="alertas" href="#alertas">Alertas</a>
+  <a class="nav" data-v="recomendaciones" href="#recomendaciones">Recomendaciones</a>
+  <div class="foot"><b id="quien" style="color:#fff"></b><br><a href="#" id="salir" style="color:#8FD8D2">Cerrar sesión</a><br><br>NovaTech Solutions<br>Datos simulados · USD</div>
+</aside>
+<main><h1 id="titulo"></h1><div id="aviso" class="aviso" hidden></div><div id="vista"></div></main>
+</div>
+<div id="toast"></div>
+<script>
+const API = location.port === '8080' ? '' : 'http://localhost:8080';
+const $ = s => document.querySelector(s);
+const SEV = {ALTA:'#D64545', MEDIA:'#E08A00', BAJA:'#5B7FA6'};
+const usd = n => n == null ? '—' : new Intl.NumberFormat('en-US', {style:'currency', currency:'USD'}).format(n);
+const pct = n => n == null ? '—' : n.toFixed(1) + '%';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fecha = f => f.split('-').reverse().join('/');
+const opts = (arr, todos) => `<option value="">${todos}</option>` + arr.map(v => `<option>${v}</option>`).join('');
+const TITULOS = {importar:'Importar datos', gastos:'Histórico de gastos', presupuestos:'Presupuesto vs gasto real', alertas:'Alertas', recomendaciones:'Recomendaciones de optimización'};
+let chart;
+
+async function api(path, o) {
+  let r;
+  try { r = await fetch(API + path, o); } catch { throw new Error('No se pudo conectar con ' + (API || location.origin) + '. ¿Está levantado Spring Boot?'); }
+  if (r.status === 401) { location.href = 'login.html'; throw new Error('Inicia sesión para continuar.'); }
+  if (!r.ok) { let d = r.statusText; try { d = (await r.json()).detail || d; } catch {} throw new Error(d); }
+  return r.json();
+}
+function toast(m, err) { const t = $('#toast'); t.textContent = m; t.className = err ? 'err' : ''; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 4500); }
+const aviso = m => { const a = $('#aviso'); a.hidden = !m; a.textContent = m || ''; };
+const cambiar = (ruta, id, estado) => api(`/api/${ruta}/${id}/estado`, {method:'PATCH', headers:{'Content-Type':'application/json'}, body:JSON.stringify({estado})});
+const pager = (r, el, go) => {
+  el.innerHTML = `<button ${r.pagina < 1 ? 'disabled' : ''} data-p="${r.pagina - 1}">‹ Anterior</button>Página ${r.pagina + 1} de ${Math.max(r.totalPaginas, 1)} · ${r.totalElementos} registros<button ${r.pagina + 1 >= r.totalPaginas ? 'disabled' : ''} data-p="${r.pagina + 1}">Siguiente ›</button>`;
+  el.querySelectorAll('button').forEach(b => b.onclick = () => go(+b.dataset.p));
+};
+function botones(ruta, x, abierto) {
+  const b = (e, t, c) => x.estado !== e ? `<button class="s ${c}" data-r="${ruta}" data-id="${x.id}" data-e="${e}">${t}</button>` : '';
+  return abierto === 'NUEVA' ? b('REVISADA', 'Revisada', 'ok') + b('DESCARTADA', 'Descartar', 'no') + b('NUEVA', 'Reabrir', '')
+                             : b('APLICADA', 'Aplicada', 'ok') + b('DESCARTADA', 'Descartar', 'no') + b('PENDIENTE', 'Reabrir', '');
+}
+function acciones(el, recargar) {
+  el.onclick = async e => {
+    const b = e.target.closest('button[data-e]'); if (!b) return;
+    b.disabled = true;
+    try { await cambiar(b.dataset.r, b.dataset.id, b.dataset.e); recargar(); } catch (er) { toast(er.message, true); b.disabled = false; }
+  };
+}
+const filtros = ids => { const q = new URLSearchParams(); ids.forEach(([k, id]) => { const v = $('#' + id).value; if (v) q.set(k, v); }); return q; };
+
+function descargar(nombre, cols, filas) {
+  const celda = v => { const s = v == null ? '' : String(v); return /[",\n]/.test(s) ? '"' + s.replaceAll('"', '""') + '"' : s; };
+  const txt = '\uFEFF' + [cols.map(c => c[0]).join(','), ...filas.map(f => cols.map(c => celda(c[1](f))).join(','))].join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], {type: 'text/csv;charset=utf-8'})); a.download = nombre + '.csv'; a.click(); URL.revokeObjectURL(a.href);
+}
+async function todas(ruta, q) { let p = 0, r, out = []; do { q.set('pagina', p); q.set('tamano', 500); r = await api(ruta + '?' + q); out = out.concat(r.contenido); p++; } while (p < r.totalPaginas); return out; }
+const exportar = (id, f) => $('#' + id).onclick = async () => { try { await f(); } catch (e) { toast(e.message, true); } };
+
+const V = {};
+V.alertas = async () => {
+  $('#vista').innerHTML = `<div class="card"><div class="fil"><select id="fe">${opts(['NUEVA','REVISADA','DESCARTADA'], 'Todos los estados')}</select><select id="fs">${opts(['ALTA','MEDIA','BAJA'], 'Toda severidad')}</select><select id="ft">${opts(['ANOMALIA_COSTO','PROYECCION_PRESUPUESTO','PRESUPUESTO_EXCEDIDO'], 'Todos los tipos')}</select><button id="ex" style="margin-left:auto">Exportar CSV</button></div><ul id="lst"></ul><div class="pg" id="pg"></div></div>`;
+  $('#fe').value = 'NUEVA';
+  let p = 0;
+  const cargar = async () => {
+    const q = filtros([['estado','fe'], ['severidad','fs'], ['tipo','ft']]); q.set('pagina', p); q.set('tamano', 8);
+    try {
+      const r = await api('/api/alertas?' + q); aviso('');
+      $('#lst').innerHTML = r.contenido.map(a => `<li><span class="chip" style="background:${SEV[a.severidad]}">${a.severidad}</span>
+        <div><b>${esc(a.servicio)}${a.recurso ? ' · ' + esc(a.recurso) : ''}</b><small>${a.tipo.replaceAll('_', ' ')} · ${fecha(a.fechaEvento)} · observado ${usd(a.valorObservado)} vs esperado ${usd(a.valorEsperado)}${a.zScore != null ? ' · z=' + a.zScore : ''}${a.variacionPct != null ? ' · ' + (a.variacionPct > 0 ? '+' : '') + a.variacionPct + '%' : ''}</small><p>${esc(a.descripcion)}</p></div>
+        <div class="acc"><span class="tag ${a.estado}">${a.estado}</span>${botones('alertas', a, 'NUEVA')}</div></li>`).join('') || '<li class="none">No hay alertas con estos filtros.</li>';
+      pager(r, $('#pg'), n => { p = n; cargar(); });
+    } catch (e) { aviso(e.message); }
+  };
+  exportar('ex', async () => descargar('alertas', [['id', a => a.id], ['fecha_evento', a => a.fechaEvento], ['servicio', a => a.servicio], ['recurso', a => a.recurso], ['tipo', a => a.tipo], ['severidad', a => a.severidad], ['estado', a => a.estado], ['valor_observado', a => a.valorObservado], ['valor_esperado', a => a.valorEsperado], ['z_score', a => a.zScore], ['variacion_pct', a => a.variacionPct], ['descripcion', a => a.descripcion]], await todas('/api/alertas', filtros([['estado','fe'], ['severidad','fs'], ['tipo','ft']]))));
+  ['fe','fs','ft'].forEach(id => $('#' + id).onchange = () => { p = 0; cargar(); });
+  acciones($('#lst'), cargar); cargar();
+};
+
+V.recomendaciones = async () => {
+  $('#vista').innerHTML = `<div class="card"><div class="fil"><select id="fe">${opts(['PENDIENTE','APLICADA','DESCARTADA'], 'Todos los estados')}</select><select id="fp">${opts(['ALTA','MEDIA','BAJA'], 'Toda prioridad')}</select><b id="tot" style="margin-left:auto;color:var(--green)"></b><button id="ex">Exportar CSV</button></div><div class="gr" id="lst"></div></div>`;
+  $('#fe').value = 'PENDIENTE';
+  const cargar = async () => {
+    try {
+      const r = await api('/api/recomendaciones?' + filtros([['estado','fe'], ['prioridad','fp']])); aviso('');
+      $('#tot').textContent = r.length ? 'Ahorro potencial: ' + usd(r.reduce((a, x) => a + x.ahorroMensualEstimadoUsd, 0)) + ' / mes' : '';
+      $('#lst').innerHTML = r.map(x => `<div class="card"><div class="acc" style="justify-content:space-between"><span class="chip" style="background:${SEV[x.prioridad]}">${x.prioridad}</span><span class="tag ${x.estado}">${x.estado}</span></div>
+        <b>${esc(x.titulo)}</b><small style="color:var(--muted)">${esc(x.servicio)} · ${esc(x.recurso)}</small><p style="color:#44536A;font-size:13px">${esc(x.descripcion)}</p>
+        <div class="sav">${usd(x.ahorroMensualEstimadoUsd)} <span style="font-size:12px;font-weight:400;color:var(--muted)">de ahorro / mes</span></div><div class="acc" style="justify-content:flex-start">${botones('recomendaciones', x, 'PENDIENTE')}</div></div>`).join('') || '<div class="none" style="grid-column:1/-1">No hay recomendaciones con estos filtros.</div>';
+    } catch (e) { aviso(e.message); }
+  };
+  exportar('ex', async () => descargar('recomendaciones', [['id', x => x.id], ['servicio', x => x.servicio], ['recurso', x => x.recurso], ['tipo', x => x.tipo], ['prioridad', x => x.prioridad], ['estado', x => x.estado], ['titulo', x => x.titulo], ['ahorro_mensual_usd', x => x.ahorroMensualEstimadoUsd], ['fecha_analisis', x => x.fechaAnalisis], ['descripcion', x => x.descripcion]], await api('/api/recomendaciones?' + filtros([['estado','fe'], ['prioridad','fp']]))));
+  ['fe','fp'].forEach(id => $('#' + id).onchange = cargar);
+  acciones($('#lst'), cargar); cargar();
+};
+
+V.presupuestos = async () => {
+  $('#vista').innerHTML = `<div class="card"><h2>Definir presupuesto mensual</h2><div class="fm"><label>Servicio<select id="ps"></select></label><label>Desde<input type="month" id="pd"></label><label>Hasta (opcional)<input type="month" id="ph"></label><label>Monto (USD)<input type="number" min="0.01" step="0.01" id="pm" style="width:130px"></label><button class="pri" id="pg2">Guardar</button></div><p class="ay" style="margin-top:8px">Si indicas «Hasta», se aplica el mismo monto a todos los meses del rango.</p></div><div class="card"><div class="chart"><canvas id="c"></canvas></div></div><div class="card"><div class="fil"><select id="fs"></select><button id="ex" style="margin-left:auto">Exportar CSV</button></div><table><thead><tr><th>Mes</th><th>Servicio</th><th class="r">Presupuesto</th><th class="r">Gasto real</th><th class="r">Diferencia</th><th>Consumo</th><th>Estado</th></tr></thead><tbody id="tb"></tbody></table></div>`;
+  try {
+    const [filas, servs] = await Promise.all([api('/api/presupuestos/comparacion'), api('/api/servicios')]);
+    $('#fs').innerHTML = '<option value="">Todos los servicios</option>' + servs.map(s => `<option>${s.codigo}</option>`).join('');
+    const meses = [...new Set(filas.map(f => f.periodo))];
+    const suma = (m, k) => filas.filter(f => f.periodo === m).reduce((a, f) => a + (f[k] || 0), 0);
+    chart?.destroy();
+    chart = new Chart($('#c'), {type:'bar', data:{labels: meses, datasets:[
+      {label:'Presupuesto', data: meses.map(m => suma(m, 'presupuestoUsd')), backgroundColor:'#C9D6EA', borderRadius:4},
+      {label:'Gasto real', data: meses.map(m => suma(m, 'gastoUsd')), backgroundColor:'#12B3A8', borderRadius:4}]},
+      options:{maintainAspectRatio:false, scales:{x:{grid:{display:false}}, y:{ticks:{callback:v => '$' + v.toLocaleString('en-US')}, grid:{color:'#EEF2F7'}}},
+        plugins:{legend:{position:'bottom', labels:{usePointStyle:true, boxWidth:8}}, tooltip:{callbacks:{label:c => ' ' + c.dataset.label + ': ' + usd(c.parsed.y)}}}}});
+    const dibujar = () => {
+      const f = $('#fs').value;
+      $('#tb').innerHTML = filas.filter(x => !f || x.servicio === f).slice().reverse().map(x => `<tr><td>${x.periodo}</td><td>${x.servicio}</td><td class="r">${usd(x.presupuestoUsd)}</td><td class="r">${usd(x.gastoUsd)}</td>
+        <td class="r" style="color:${x.excedido ? 'var(--red)' : 'var(--green)'}">${x.diferenciaUsd == null ? '—' : (x.diferenciaUsd > 0 ? '+' : '') + usd(x.diferenciaUsd)}</td>
+        <td><div class="bar"><i style="width:${Math.min(x.porcentajeConsumo || 0, 100)}%;background:${x.excedido ? 'var(--red)' : x.porcentajeConsumo >= 85 ? 'var(--orange)' : 'var(--green)'}"></i></div><small style="color:var(--muted)">${pct(x.porcentajeConsumo)}</small></td>
+        <td><span class="tag ${x.excedido ? 'EXC' : 'OK'}">${x.excedido ? 'Excedido' : 'En límite'}</span></td></tr>`).join('') || '<tr><td class="none" colspan="7">Sin datos</td></tr>';
+    };
+    $('#fs').onchange = dibujar; dibujar();
+    $('#ps').innerHTML = servs.map(s => `<option value="${s.id}">${s.codigo}</option>`).join('');
+    $('#pd').value = new Date().toISOString().slice(0, 7);
+    $('#pg2').onclick = async () => {
+      try {
+        const r = await api('/api/presupuestos', {method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({servicioId: +$('#ps').value, desdeMes: $('#pd').value, hastaMes: $('#ph').value || null, montoUsd: +$('#pm').value})});
+        toast(r.mesesActualizados + ' mes(es) actualizado(s)'); V.presupuestos();
+      } catch (e) { toast(e.message, true); }
+    };
+    exportar('ex', async () => descargar('presupuestos', [['periodo', x => x.periodo], ['servicio', x => x.servicio], ['presupuesto_usd', x => x.presupuestoUsd], ['gasto_usd', x => x.gastoUsd], ['diferencia_usd', x => x.diferenciaUsd], ['porcentaje_consumo', x => x.porcentajeConsumo], ['excedido', x => x.excedido ? 'SI' : 'NO']], filas.filter(x => !$('#fs').value || x.servicio === $('#fs').value)));
+  } catch (e) { aviso(e.message); }
+};
+
+V.gastos = async () => {
+  $('#vista').innerHTML = `<div class="card"><div class="fil"><label>Desde</label><input type="date" id="fd"><label>Hasta</label><input type="date" id="fh"><select id="fs"></select><button id="ex" style="margin-left:auto">Exportar CSV</button></div>
+    <table><thead><tr><th>Fecha</th><th>Servicio</th><th>Recurso</th><th>Entorno</th><th class="r">Costo</th><th class="r">Uso</th></tr></thead><tbody id="tb"></tbody></table><div class="pg" id="pg"></div></div>`;
+  let p = 0;
+  try { const s = await api('/api/servicios'); $('#fs').innerHTML = '<option value="">Todos los servicios</option>' + s.map(x => `<option value="${x.id}">${x.codigo}</option>`).join(''); } catch (e) { aviso(e.message); return; }
+  const cargar = async () => {
+    const q = filtros([['desde','fd'], ['hasta','fh'], ['servicioId','fs']]); q.set('pagina', p); q.set('tamano', 25);
+    try {
+      const r = await api('/api/gastos?' + q); aviso('');
+      $('#tb').innerHTML = r.contenido.map(g => `<tr><td>${fecha(g.fecha)}</td><td>${esc(g.servicio)}</td><td>${esc(g.recurso)}</td><td><span class="tag ${g.entorno}">${g.entorno}</span></td>
+        <td class="r"><b>${usd(g.costoUsd)}</b></td><td class="r">${g.cantidadUso == null ? '—' : g.cantidadUso.toLocaleString('en-US') + ' ' + (g.unidadUso || '').toLowerCase()}</td></tr>`).join('') || '<tr><td class="none" colspan="6">Sin gastos con estos filtros</td></tr>';
+      pager(r, $('#pg'), n => { p = n; cargar(); });
+    } catch (e) { aviso(e.message); }
+  };
+  exportar('ex', async () => descargar('gastos', [['fecha', g => g.fecha], ['servicio', g => g.servicio], ['recurso', g => g.recurso], ['entorno', g => g.entorno], ['costo_usd', g => g.costoUsd], ['cantidad_uso', g => g.cantidadUso], ['unidad_uso', g => g.unidadUso]], await todas('/api/gastos', filtros([['desde','fd'], ['hasta','fh'], ['servicioId','fs']]))));
+  ['fd','fh','fs'].forEach(id => $('#' + id).onchange = () => { p = 0; cargar(); });
+  cargar();
+};
+
+V.importar = () => {
+  const paso = (id, n, t, ayuda) => `<div class="card"><h2>${n}. ${t}</h2><p class="ay">${ayuda}</p>
+    <label class="drop" id="d${id}"><input type="file" accept=".csv,text/csv" hidden id="f${id}"><span id="n${id}">Arrastra el CSV aquí o haz clic para elegirlo</span></label>
+    <button class="pri" id="b${id}" disabled>Importar</button><div id="r${id}"></div></div>`;
+  $('#vista').innerHTML = paso('p', 1, 'Presupuestos mensuales', 'Columnas: servicio, periodo (yyyy-MM-01) y monto_usd.')
+    + paso('c', 2, 'Consumo diario', 'Una fila por recurso y día, con costos y métricas de CPU y memoria. Reimportar el mismo archivo no duplica datos.')
+    + `<div class="card"><h2>3. Análisis</h2><p class="ay">Detecta anomalías, evalúa presupuestos y genera recomendaciones con los datos importados. Requiere el motor de Python encendido.</p><button class="pri" id="ba">Ejecutar análisis</button><label class="ay" style="display:block;margin-top:10px"><input type="checkbox" id="auto" checked> Ejecutar automáticamente al terminar de importar el consumo</label><div id="ra"></div></div>
+    <div class="card"><h2>Reiniciar demo</h2><p class="ay">Borra datos para empezar de cero. No se puede deshacer.</p><div class="fm"><button class="dg" id="rA">Borrar alertas y recomendaciones</button><button class="dg" id="rT">Borrar todos los datos importados</button></div></div>`;
+  const resultado = r => `<div class="stats">${[['Filas leídas', r.filasLeidas], ['Procesadas', r.filasProcesadas], ['Rechazadas', r.filasRechazadas], ['Recursos', r.recursosRegistrados], ['Métricas', r.metricasProcesadas]]
+      .filter(([k, v]) => v || !['Recursos', 'Métricas'].includes(k)).map(([k, v]) => `<div><b style="color:${k === 'Rechazadas' && v ? 'var(--red)' : 'inherit'}">${v}</b><span>${k}</span></div>`).join('')}</div>`
+    + (r.advertencias.length ? `<details><summary>${r.advertencias.length} advertencias</summary><ul>${r.advertencias.map(a => `<li style="display:block;padding:4px 0">${esc(a)}</li>`).join('')}</ul></details>` : '')
+    + (r.errores.length ? `<details open><summary>Filas rechazadas${r.detalleTruncado ? ' (se muestran las primeras 100)' : ''}</summary><table><thead><tr><th>Línea</th><th>Motivo</th></tr></thead><tbody>${r.errores.map(e => `<tr><td>${e.linea}</td><td>${esc(e.mensaje)}</td></tr>`).join('')}</tbody></table></details>` : '');
+  const subir = (id, ruta) => {
+    const f = $('#f' + id), b = $('#b' + id), d = $('#d' + id);
+    const elegir = x => { f.files = x; $('#n' + id).textContent = x[0] ? x[0].name + ' · ' + Math.round(x[0].size / 1024) + ' KB' : 'Arrastra el CSV aquí o haz clic para elegirlo'; b.disabled = !x[0]; };
+    f.onchange = () => elegir(f.files);
+    d.ondragover = e => { e.preventDefault(); d.classList.add('ov'); };
+    d.ondragleave = () => d.classList.remove('ov');
+    d.ondrop = e => { e.preventDefault(); d.classList.remove('ov'); elegir(e.dataTransfer.files); };
+    b.onclick = async () => {
+      const fd = new FormData(); fd.append('archivo', f.files[0]);
+      b.disabled = true; b.textContent = 'Importando…'; $('#r' + id).innerHTML = '';
+      try { const res = await api(ruta, {method: 'POST', body: fd}); $('#r' + id).innerHTML = resultado(res); toast('Importación terminada'); if (id === 'c' && res.filasProcesadas > 0 && $('#auto').checked) await analizar(); }
+      catch (e) { $('#r' + id).innerHTML = `<div class="aviso" style="margin-top:12px">${esc(e.message)}</div>`; }
+      finally { b.disabled = false; b.textContent = 'Importar'; }
+    };
+  };
+  subir('p', '/api/importaciones/presupuestos'); subir('c', '/api/importaciones/consumo');
+  const analizar = async () => {
+    const b = $('#ba'); b.disabled = true; b.textContent = 'Analizando…'; $('#ra').innerHTML = '';
+    try {
+      const r = await api('/api/analisis', {method: 'POST'});
+      $('#ra').innerHTML = `<div class="stats"><div><b>${r.filasAnalizadas}</b><span>Filas analizadas</span></div><div><b>${r.alertasGuardadas}</b><span>Alertas</span></div><div><b>${r.recomendacionesGuardadas}</b><span>Recomendaciones</span></div></div><a href="dashboard.html" style="color:var(--teal);font-weight:600">Ver el dashboard →</a>`;
+      toast('Análisis terminado');
+    } catch (e) { $('#ra').innerHTML = `<div class="aviso" style="margin-top:12px">${esc(e.message)}</div>`; }
+    finally { b.disabled = false; b.textContent = 'Ejecutar análisis'; }
+  };
+  $('#ba').onclick = analizar;
+  const borrar = (alcance, msg) => async () => { if (!confirm(msg)) return; try { await api('/api/datos?alcance=' + alcance + '&confirmar=true', {method: 'DELETE'}); toast('Datos borrados'); } catch (e) { toast(e.message, true); } };
+  $('#rA').onclick = borrar('ANALISIS', '¿Borrar todas las alertas y recomendaciones?');
+  $('#rT').onclick = borrar('TODO', '¿Borrar TODOS los datos importados (gastos, presupuestos, recursos, alertas y recomendaciones)? No se puede deshacer.');
+};
+
+function ir() {
+  const v = V[location.hash.slice(1)] ? location.hash.slice(1) : 'alertas';
+  document.querySelectorAll('a.nav[data-v]').forEach(n => n.classList.toggle('on', n.dataset.v === v));
+  $('#titulo').textContent = TITULOS[v]; aviso('');
+  V[v]();
+}
+addEventListener('hashchange', ir); ir();
+fetch(API + '/api/auth/yo').then(r => r.ok ? r.json() : null).then(u => { if (u) $('#quien').textContent = u.nombre; });
+$('#salir').onclick = async e => { e.preventDefault(); await fetch(API + '/api/auth/logout', {method: 'POST'}); location.href = 'index.html'; };
+</script>
+</body>
+</html>

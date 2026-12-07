@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CloudSpend Sentinel · Dashboard</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F2747'/%3E%3Cpath d='M9 21a4 4 0 0 1 1-7.9A6 6 0 0 1 21.5 12 4.5 4.5 0 0 1 22 21z' fill='%2312B3A8'/%3E%3C/svg%3E">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<style>
+:root{--navy:#0F2747;--navy2:#173660;--ink:#1B2A41;--muted:#6B7A90;--bg:#F3F6FA;--card:#fff;--line:#E3E9F1;
+--blue:#2F6FED;--teal:#12B3A8;--violet:#7C5CE0;--amber:#F2A33A;--red:#D64545;--green:#1FA971;--orange:#E08A00}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+aside{background:linear-gradient(180deg,var(--navy),var(--navy2));color:#C9D6EA;padding:22px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:16px;margin-bottom:22px;line-height:1.1}
+.brand small{display:block;font-weight:400;font-size:11px;color:#8FA6C8;letter-spacing:.4px}
+.nav{padding:10px 12px;border-radius:8px;font-weight:500;display:flex;justify-content:space-between;align-items:center}
+a.nav{color:inherit;text-decoration:none}.nav:hover{background:rgba(255,255,255,.06)}.nav.on{background:rgba(18,179,168,.18);color:#fff;box-shadow:inset 3px 0 0 var(--teal)}
+.nav.soon{opacity:.5;cursor:not-allowed}.nav.soon i{font-size:10px;font-style:normal;border:1px solid #4B6590;border-radius:20px;padding:1px 7px}
+.foot{margin-top:auto;font-size:11px;color:#7F96B8;line-height:1.5}
+main{padding:26px 30px 40px;max-width:1280px;width:100%}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+h1{font-size:23px;font-weight:700;letter-spacing:-.2px}.sub{color:var(--muted);margin-top:3px}
+.ctl{display:flex;gap:10px;align-items:center}
+select,button{font:inherit;border-radius:8px;border:1px solid var(--line);background:#fff;padding:9px 12px;color:var(--ink)}
+button.pri{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600;cursor:pointer;padding:9px 16px}
+button.pri:hover{filter:brightness(.94)}button:disabled{opacity:.6;cursor:wait}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:14px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 1px 2px rgba(15,39,71,.04)}
+.k small{color:var(--muted);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.5px}
+.k b{display:block;font-size:26px;margin:6px 0 4px;letter-spacing:-.5px}.k span{color:var(--muted);font-size:12.5px}
+.bar{height:7px;background:#E9EEF5;border-radius:6px;overflow:hidden;margin:8px 0 2px}.bar i{display:block;height:100%;border-radius:6px}
+.up{color:var(--red)}.dn{color:var(--green)}
+.row{display:grid;grid-template-columns:1.9fr 1fr;gap:14px;margin-bottom:14px}.row.eq{grid-template-columns:1fr 1fr}
+h2{font-size:15px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+.seg button{padding:5px 11px;font-size:12px;border-radius:0;border-color:var(--line)}.seg button:first-child{border-radius:8px 0 0 8px}.seg button:last-child{border-radius:0 8px 8px 0;border-left:0}
+.seg .on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.chart{position:relative;height:290px}
+.dist{display:flex;flex-direction:column;gap:14px}.dist .chart{height:170px}
+.sv{display:grid;grid-template-columns:12px 1fr auto;gap:2px 9px;align-items:center;font-size:13px;margin-bottom:9px}
+.sv i.d{width:10px;height:10px;border-radius:3px}.sv .bar{grid-column:2/4;margin:0}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;padding:0 0 8px}
+td{padding:9px 0;border-top:1px solid var(--line)}td:last-child,th:last-child{text-align:right}
+.tag{font-size:11px;border-radius:20px;padding:2px 8px;background:#EAF0F8;color:var(--navy2);font-weight:600}.tag.DEV{background:#FFF3DC;color:#9A6200}
+ul{list-style:none;padding:0}li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;padding:11px 0;border-top:1px solid var(--line);align-items:start}
+li:first-child{border-top:0;padding-top:0}li p{color:var(--muted);font-size:12.5px;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.chip{color:#fff;font-size:10.5px;font-weight:700;border-radius:6px;padding:3px 7px;letter-spacing:.4px}li time,li em{color:var(--muted);font-size:12px;font-style:normal;white-space:nowrap}li em b{display:block;color:var(--green);font-size:14px}
+.empty,.aviso{padding:14px 16px;border-radius:12px;margin-bottom:16px}.aviso{background:#FDECEC;color:#8E2B2B;border:1px solid #F5C6C6}
+.empty{background:#fff;border:1px dashed #B8C6DA;text-align:center;padding:40px;color:var(--muted)}.empty h2{justify-content:center;color:var(--ink)}
+.none{color:var(--muted);padding:8px 0}
+#toast{position:fixed;right:22px;bottom:22px;background:var(--navy);color:#fff;padding:12px 18px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.2);display:none;max-width:380px}#toast.err{background:var(--red)}
+@media(max-width:980px){.app{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}.brand{margin:0 12px 0 0}.foot{display:none}.row,.row.eq{grid-template-columns:1fr}main{padding:18px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="brand"><svg width="34" height="34" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#12B3A8" opacity=".18"/><path d="M9 21a4 4 0 0 1 1-7.9A6 6 0 0 1 21.5 12 4.5 4.5 0 0 1 22 21z" fill="#12B3A8"/></svg><div>CloudSpend<br>Sentinel<small>FINANZAS CLOUD</small></div></div>
+  <div class="nav on">Dashboard</div>
+  <a class="nav" href="gestion.html#importar">Importar datos</a>
+  <a class="nav" href="gestion.html#gastos">Gastos</a>
+  <a class="nav" href="gestion.html#presupuestos">Presupuestos</a>
+  <a class="nav" href="gestion.html#alertas">Alertas</a>
+  <a class="nav" href="gestion.html#recomendaciones">Recomendaciones</a>
+  <div class="foot"><b id="quien" style="color:#fff"></b><br><a href="#" id="salir" style="color:#8FD8D2">Cerrar sesión</a><br><br>NovaTech Solutions<br>Datos simulados · USD</div>
+</aside>
+<main>
+  <div class="top">
+    <div><h1>Dashboard financiero</h1><div class="sub" id="sub">Supervisión del gasto en servicios cloud</div></div>
+    <div class="ctl"><select id="mes" aria-label="Mes"></select><button class="pri" id="analizar">Ejecutar análisis</button></div>
+  </div>
+  <div id="aviso" class="aviso" hidden></div>
+  <div id="vacio" class="empty" hidden><h2>Aún no hay datos para mostrar</h2>Importa los CSV con <b>POST /api/importaciones/presupuestos</b> y <b>/consumo</b>, luego pulsa «Ejecutar análisis».</div>
+  <div id="contenido" hidden>
+    <section class="kpis" id="kpis"></section>
+    <section class="row">
+      <div class="card"><h2>Evolución del gasto <span class="seg"><button class="on" data-m="MES">Mensual</button><button data-m="DIA">Últimos 30 días</button></span></h2><div class="chart"><canvas id="cEvo"></canvas></div></div>
+      <div class="card"><h2>Gasto por servicio</h2><div class="dist"><div class="chart"><canvas id="cDist"></canvas></div><div id="servicios"></div></div></div>
+    </section>
+    <section class="row eq">
+      <div class="card"><h2>Recursos que más gastan</h2><table><thead><tr><th>Recurso</th><th>Entorno</th><th>Gasto</th><th>% del mes</th></tr></thead><tbody id="top"></tbody></table></div>
+      <div class="card"><h2>Alertas nuevas</h2><ul id="alertas"></ul></div>
+    </section>
+    <section class="card"><h2>Recomendaciones de optimización</h2><ul id="recs"></ul></section>
+  </div>
+</main>
+</div>
+<div id="toast"></div>
+<script>
+const API = location.port === '8080' ? '' : 'http://localhost:8080';
+const $ = s => document.querySelector(s);
+const COLOR = {EC2:'#2F6FED', RDS:'#7C5CE0', S3:'#12B3A8', CLOUDFRONT:'#F2A33A'};
+const SEV = {ALTA:'#D64545', MEDIA:'#E08A00', BAJA:'#5B7FA6'};
+const usd = n => n == null ? '—' : new Intl.NumberFormat('en-US', {style:'currency', currency:'USD'}).format(n);
+const pct = (n, d = 1) => n == null ? '—' : n.toFixed(d) + '%';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fecha = f => f.split('-').reverse().join('/');
+const mesCorto = m => { const [y, n] = m.split('-'); return new Date(y, n - 1, 1).toLocaleDateString('es-PE', {month:'short', year:'2-digit'}); };
+const barColor = p => p == null ? '#9AA8BA' : p > 100 ? SEV.ALTA : p >= 85 ? '#E08A00' : '#1FA971';
+let charts = {}, modo = 'MES';
+
+async function api(path, opts) {
+  let r;
+  try { r = await fetch(API + path, opts); }
+  catch { throw new Error('No se pudo conectar con ' + (API || location.origin) + '. ¿Está levantado Spring Boot?'); }
+  if (r.status === 401) { location.href = 'login.html'; throw new Error('Inicia sesión para continuar.'); }
+  if (!r.ok) { let d = r.statusText; try { d = (await r.json()).detail || d; } catch {} const e = new Error(d); e.status = r.status; throw e; }
+  return r.json();
+}
+function toast(msg, err) { const t = $('#toast'); t.textContent = msg; t.className = err ? 'err' : ''; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 5000); }
+function aviso(msg) { const a = $('#aviso'); a.hidden = !msg; a.textContent = msg || ''; }
+
+function dibujarEvolucion(e) {
+  charts.evo?.destroy();
+  const etq = e.etiquetas.map(x => e.agrupacion === 'MES' ? mesCorto(x) : x.slice(8) + '/' + x.slice(5, 7));
+  charts.evo = new Chart($('#cEvo'), {
+    type: 'bar',
+    data: {labels: etq, datasets: e.series.map(s => ({label: s.codigo, data: s.valores, backgroundColor: COLOR[s.codigo] || '#94A3B8', borderRadius: 3, maxBarThickness: 34}))},
+    options: {maintainAspectRatio: false, interaction: {mode: 'index'},
+      scales: {x: {stacked: true, grid: {display: false}}, y: {stacked: true, ticks: {callback: v => '$' + v.toLocaleString('en-US')}, grid: {color: '#EEF2F7'}}},
+      plugins: {legend: {position: 'bottom', labels: {usePointStyle: true, boxWidth: 8}}, tooltip: {callbacks: {label: c => ' ' + c.dataset.label + ': ' + usd(c.parsed.y), footer: it => 'Total: ' + usd(it.reduce((a, b) => a + b.parsed.y, 0))}}}}
+  });
+}
+
+function dibujar(res, top, al, recs) {
+  $('#sub').textContent = 'Resumen de ' + new Date(res.mes + '-01T00:00').toLocaleDateString('es-PE', {month: 'long', year: 'numeric'}) + ' · ' + res.diasConDatos + ' de ' + res.diasDelMes + ' días con datos';
+  const v = res.variacionGastoDiarioPct;
+  $('#kpis').innerHTML = `
+   <div class="card k"><small>Gasto del mes</small><b>${usd(res.gastoTotalUsd)}</b><span>${res.diasConDatos < res.diasDelMes ? 'Proyección a fin de mes: ' + usd(res.proyeccionFinMesUsd) : 'Mes completo'}</span></div>
+   <div class="card k"><small>Consumo del presupuesto</small><b>${pct(res.porcentajeConsumo)}</b>
+     <div class="bar"><i style="width:${Math.min(res.porcentajeConsumo || 0, 100)}%;background:${barColor(res.porcentajeConsumo)}"></i></div><span>de ${usd(res.presupuestoTotalUsd)}</span></div>
+   <div class="card k"><small>Vs. mes anterior</small><b class="${v == null ? '' : v > 0 ? 'up' : 'dn'}">${v == null ? '—' : (v > 0 ? '▲ ' : '▼ ') + Math.abs(v).toFixed(1) + '%'}</b><span>Gasto diario promedio · antes ${usd(res.gastoMesAnteriorUsd)}</span></div>
+   <div class="card k"><small>Alertas nuevas</small><b style="color:${res.alertasNuevas ? SEV.ALTA : 'var(--green)'}">${res.alertasNuevas}</b><span>Pendientes de revisión</span></div>
+   <div class="card k"><small>Ahorro potencial</small><b style="color:var(--green)">${usd(res.ahorroPotencialMensualUsd)}</b><span>${res.recomendacionesPendientes} recomendaciones pendientes / mes</span></div>`;
+
+  charts.dist?.destroy();
+  charts.dist = new Chart($('#cDist'), {type: 'doughnut',
+    data: {labels: res.porServicio.map(s => s.codigo), datasets: [{data: res.porServicio.map(s => s.gastoUsd), backgroundColor: res.porServicio.map(s => COLOR[s.codigo]), borderWidth: 2, borderColor: '#fff'}]},
+    options: {maintainAspectRatio: false, cutout: '66%', plugins: {legend: {display: false}, tooltip: {callbacks: {label: c => ' ' + c.label + ': ' + usd(c.parsed)}}}}});
+  $('#servicios').innerHTML = res.porServicio.map(s => `<div class="sv"><i class="d" style="background:${COLOR[s.codigo]}"></i><span>${esc(s.nombre)}</span><b>${usd(s.gastoUsd)}</b>
+    <div class="bar" title="${pct(s.porcentajeConsumo)} del presupuesto"><i style="width:${Math.min(s.porcentajeConsumo || 0, 100)}%;background:${barColor(s.porcentajeConsumo)}"></i></div></div>`).join('');
+
+  $('#top').innerHTML = top.map(r => `<tr><td><b>${esc(r.nombre)}</b><br><span style="color:var(--muted);font-size:12px">${esc(r.servicio)}${r.tipoInstancia ? ' · ' + esc(r.tipoInstancia) : ''}</span></td>
+    <td><span class="tag ${esc(r.entorno)}">${esc(r.entorno)}</span></td><td>${usd(r.gastoUsd)}</td><td>${pct(r.porcentajeDelTotal)}</td></tr>`).join('') || '<tr><td class="none" colspan="4">Sin datos</td></tr>';
+
+  $('#alertas').innerHTML = al.contenido.map(a => `<li><span class="chip" style="background:${SEV[a.severidad]}">${a.severidad}</span>
+    <div><b>${esc(a.servicio)}${a.recurso ? ' · ' + esc(a.recurso) : ''}</b><p>${esc(a.descripcion)}</p></div><time>${fecha(a.fechaEvento)}</time></li>`).join('')
+    || '<li class="none">Sin alertas nuevas. Pulsa «Ejecutar análisis» para generarlas.</li>';
+
+  $('#recs').innerHTML = recs.slice(0, 4).map(r => `<li><span class="chip" style="background:${SEV[r.prioridad]}">${r.prioridad}</span>
+    <div><b>${esc(r.titulo)}</b><p>${esc(r.descripcion)}</p></div><em><b>${usd(r.ahorroMensualEstimadoUsd)}</b>ahorro / mes</em></li>`).join('')
+    || '<li class="none">Sin recomendaciones pendientes.</li>';
+}
+
+async function cargar(mes) {
+  aviso('');
+  const q = mes ? '?mes=' + mes : '';
+  try {
+    const [res, top, al, recs] = await Promise.all([api('/api/dashboard/resumen' + q), api('/api/dashboard/top-recursos' + q),
+      api('/api/alertas?estado=NUEVA&tamano=5'), api('/api/recomendaciones?estado=PENDIENTE')]);
+    dibujar(res, top, al, recs);
+  } catch (e) { aviso(e.message); }
+}
+
+async function evolucion() {
+  dibujarEvolucion(await api('/api/dashboard/evolucion?agrupacion=' + modo));
+}
+
+async function iniciar() {
+  try {
+    const e = await api('/api/dashboard/evolucion?agrupacion=MES');
+    const sel = $('#mes');
+    sel.innerHTML = e.etiquetas.map(m => `<option value="${m}">${new Date(m + '-01T00:00').toLocaleDateString('es-PE', {month: 'long', year: 'numeric'})}</option>`).join('');
+    sel.value = e.etiquetas[e.etiquetas.length - 1];
+    $('#contenido').hidden = false; $('#vacio').hidden = true;
+    await cargar(sel.value);
+    dibujarEvolucion(e);
+  } catch (err) {
+    if (err.status === 400) { $('#vacio').hidden = false; $('#contenido').hidden = true; }
+    else aviso(err.message);
+  }
+}
+
+$('#mes').onchange = e => cargar(e.target.value);
+document.querySelectorAll('.seg button').forEach(b => b.onclick = async () => {
+  document.querySelectorAll('.seg button').forEach(x => x.classList.toggle('on', x === b));
+  modo = b.dataset.m;
+  try { await evolucion(); } catch (e) { aviso(e.message); }
+});
+$('#analizar').onclick = async () => {
+  const b = $('#analizar'); b.disabled = true; b.textContent = 'Analizando…';
+  try {
+    const r = await api('/api/analisis', {method: 'POST'});
+    toast('Análisis listo: ' + r.alertasGuardadas + ' alertas y ' + r.recomendacionesGuardadas + ' recomendaciones.');
+    await iniciar();
+  } catch (e) { toast(e.message, true); }
+  finally { b.disabled = false; b.textContent = 'Ejecutar análisis'; }
+};
+iniciar();
+fetch(API + '/api/auth/yo').then(r => r.ok ? r.json() : null).then(u => { if (u) $('#quien').textContent = u.nombre; });
+$('#salir').onclick = async e => { e.preventDefault(); await fetch(API + '/api/auth/logout', {method: 'POST'}); location.href = 'index.html'; };
+</script>
+</body>
+</html>

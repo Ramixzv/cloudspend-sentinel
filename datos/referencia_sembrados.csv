@@ -1,0 +1,9 @@
+id,tipo,servicio,recurso_id,fecha_inicio,fecha_fin,severidad_esperada,descripcion
+A-01,ANOMALIA_COSTO,EC2,i-0a1b2c3d4e5f60003,2026-03-12,2026-03-14,ALTA,Job de analítica fuera de control: costo x3 durante 3 dias y CPU al 95% (excede presupuesto de marzo)
+A-02,ANOMALIA_COSTO,S3,novatech-logs-prod,2026-05-06,2026-05-06,ALTA,Pico de solicitudes S3 por logging mal configurado: costo x4 un solo dia
+A-03,ANOMALIA_COSTO,CLOUDFRONT,E1A2B3C4D5E6F7,2026-07-20,2026-07-31,MEDIA,Aumento sostenido de trafico CDN: sube gradualmente hasta x1.9 (provoca exceso de presupuesto en julio)
+A-04,ANOMALIA_COSTO,RDS,db-prod-orders,2026-09-15,2026-09-30,MEDIA,Cambio de nivel en RDS prod (+40% por IOPS aprovisionadas) durante la 2da quincena de septiembre (excede presupuesto de septiembre)
+A-05,ANOMALIA_COSTO,EC2,i-0a1b2c3d4e5f60002,2026-10-02,2026-10-02,BAJA,Pico puntual leve en web-prod-02: costo x1.6 un solo dia
+O-01,INFRAUTILIZACION,EC2,i-0a1b2c3d4e5f60004,2025-11-01,2026-10-31,,EC2 de desarrollo con CPU ~4% y memoria ~18% todo el año
+O-02,INFRAUTILIZACION,RDS,db-dev-reporting,2025-11-01,2026-10-31,,RDS de desarrollo con CPU ~6% y memoria ~22% todo el año
+O-03,CICLO_VIDA_ALMACENAMIENTO,S3,novatech-backups,2025-11-01,2026-10-31,,Bucket que crece ~2% semanal (x2.8 en el año): candidato a politica de ciclo de vida

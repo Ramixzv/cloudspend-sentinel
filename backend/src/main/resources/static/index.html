@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CloudSpend Sentinel · Inteligencia financiera para tu nube</title>
+<meta name="description" content="Supervisa, analiza y optimiza el gasto de tu infraestructura cloud con detección de anomalías y recomendaciones.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F2747'/%3E%3Cpath d='M9 21a4 4 0 0 1 1-7.9A6 6 0 0 1 21.5 12 4.5 4.5 0 0 1 22 21z' fill='%2312B3A8'/%3E%3C/svg%3E">
+<style>
+:root{--navy:#0F2747;--navy2:#173660;--ink:#1B2A41;--muted:#5F6F86;--bg:#F3F6FA;--line:#E3E9F1;--blue:#2F6FED;--teal:#12B3A8;--violet:#7C5CE0;--amber:#F2A33A;--red:#D64545}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.55}
+.w{max-width:1120px;margin:0 auto;padding:0 24px}
+a{color:inherit;text-decoration:none}
+.btn{display:inline-block;border-radius:10px;padding:12px 22px;font-weight:600;font-size:15px;border:1px solid transparent;transition:.15s}
+.btn.p{background:var(--teal);color:#fff}.btn.p:hover{filter:brightness(.93);transform:translateY(-1px)}
+.btn.o{border-color:rgba(255,255,255,.35);color:#fff}.btn.o:hover{background:rgba(255,255,255,.08)}
+.btn.d{border-color:var(--line);color:var(--navy)}.btn.d:hover{background:var(--bg)}
+header{position:absolute;inset:0 0 auto 0;z-index:5}
+nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0;color:#fff}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;line-height:1.1}.brand small{display:block;font-weight:400;font-size:10.5px;color:#8FA6C8;letter-spacing:.5px}
+.links{display:flex;gap:26px;align-items:center;font-size:14.5px;color:#C9D6EA}.links a:hover{color:#fff}.links .btn{padding:8px 16px;font-size:14px}
+.hero{background:radial-gradient(900px 420px at 80% 10%,rgba(18,179,168,.28),transparent 60%),linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:150px 0 90px;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.eye{display:inline-block;font-size:12px;font-weight:700;letter-spacing:1.2px;color:var(--teal);text-transform:uppercase;margin-bottom:14px}
+h1{font-size:46px;line-height:1.1;letter-spacing:-1px;margin-bottom:18px}h1 em{font-style:normal;color:var(--teal)}
+.lead{font-size:18px;color:#C2D0E6;max-width:520px;margin-bottom:28px}.cta{display:flex;gap:12px;flex-wrap:wrap}
+.note{margin-top:16px;font-size:12.5px;color:#8FA6C8}
+.mock{background:#fff;border-radius:16px;padding:18px;color:var(--ink);box-shadow:0 30px 60px rgba(0,0,0,.35);transform:perspective(1200px) rotateY(-6deg) rotateX(2deg)}
+.mock .bar{display:flex;gap:6px;margin-bottom:12px}.mock .bar i{width:9px;height:9px;border-radius:50%;background:#DCE3EE}
+.mk{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:12px}
+.mk div{background:var(--bg);border-radius:10px;padding:10px}.mk small{display:block;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}.mk b{font-size:17px}
+.al{display:flex;gap:8px;align-items:center;background:#FDF3F3;border-radius:10px;padding:9px 11px;font-size:12px;margin-top:10px}.al i{background:var(--red);color:#fff;font-style:normal;font-size:9.5px;font-weight:700;border-radius:5px;padding:2px 6px}
+section{padding:84px 0}.alt{background:var(--bg)}
+h2{font-size:32px;letter-spacing:-.6px;text-align:center;margin-bottom:12px}.sub{text-align:center;color:var(--muted);max-width:640px;margin:0 auto 46px;font-size:16.5px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;transition:.2s}.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(15,39,71,.09)}
+.ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:20px;color:#fff;margin-bottom:16px}
+.card h3{font-size:17px;margin-bottom:6px}.card p{color:var(--muted);font-size:14.5px}
+.prob .card{border-left:4px solid var(--red)}.prob .card h3{font-size:16px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;counter-reset:s}
+.st{position:relative;padding-top:58px;text-align:center}.st:before{counter-increment:s;content:counter(s);position:absolute;top:0;left:50%;transform:translateX(-50%);width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px}
+.st h3{margin-bottom:6px}.st p{color:var(--muted);font-size:14.5px}
+.tech{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.tech span{border:1px solid var(--line);background:#fff;border-radius:30px;padding:8px 18px;font-weight:600;font-size:14px;color:var(--navy2)}
+.fin{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;text-align:center;border-radius:22px;padding:56px 24px}.fin h2{color:#fff}.fin p{color:#C2D0E6;margin-bottom:26px}
+footer{padding:34px 0;text-align:center;color:var(--muted);font-size:13px}
+.rv{opacity:0;transform:translateY(18px);transition:.6s}.rv.v{opacity:1;transform:none}
+@media(max-width:900px){.hero .w,.g3,.steps{grid-template-columns:1fr}h1{font-size:34px}.mock{transform:none}.links a:not(.btn){display:none}.hero{padding-top:120px}}
+</style>
+</head>
+<body>
+<header><div class="w"><nav>
+  <a class="brand" href="#"><svg width="36" height="36" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#12B3A8" opacity=".2"/><path d="M9 21a4 4 0 0 1 1-7.9A6 6 0 0 1 21.5 12 4.5 4.5 0 0 1 22 21z" fill="#12B3A8"/></svg><span>CloudSpend<br>Sentinel<small>FINANZAS CLOUD</small></span></a>
+  <div class="links"><a href="#problema">El problema</a><a href="#funciones">Funciones</a><a href="#como">Cómo funciona</a><a href="login.html#ingresar" class="btn o">Ingresar</a><a href="login.html#registro" class="btn p">Crear cuenta</a></div>
+</nav></div></header>
+
+<div class="hero"><div class="w">
+  <div>
+    <span class="eye">Gestión financiera de servicios TI</span>
+    <h1>Inteligencia financiera para una <em>infraestructura cloud</em> más eficiente</h1>
+    <p class="lead">Supervisa tus gastos en la nube, detecta consumos inusuales antes de que se conviertan en sobrecostos y recibe recomendaciones para ahorrar.</p>
+    <div class="cta"><a href="login.html#registro" class="btn p">Comenzar ahora</a><a href="#funciones" class="btn o">Ver funciones</a></div>
+    <p class="note">Prototipo académico con datos simulados de AWS (EC2, RDS, S3 y CloudFront).</p>
+  </div>
+  <div class="mock" aria-hidden="true">
+    <div class="bar"><i></i><i></i><i></i></div>
+    <div class="mk"><div><small>Gasto del mes</small><b>$2,687</b></div><div><small>Presupuesto</small><b style="color:#1FA971">94.6%</b></div><div><small>Ahorro</small><b style="color:#12B3A8">$218</b></div></div>
+    <svg viewBox="0 0 320 130" width="100%"><g fill="#2F6FED">
+      <rect x="10" y="70" width="18" height="50" rx="3"/><rect x="44" y="64" width="18" height="56" rx="3"/><rect x="78" y="60" width="18" height="60" rx="3"/><rect x="112" y="66" width="18" height="54" rx="3"/><rect x="146" y="58" width="18" height="62" rx="3"/><rect x="180" y="54" width="18" height="66" rx="3"/></g>
+      <g fill="#12B3A8"><rect x="10" y="50" width="18" height="20" rx="3"/><rect x="44" y="46" width="18" height="18" rx="3"/><rect x="78" y="40" width="18" height="20" rx="3"/><rect x="112" y="44" width="18" height="22" rx="3"/><rect x="146" y="30" width="18" height="28" rx="3"/><rect x="180" y="12" width="18" height="42" rx="3"/></g>
+      <g fill="#F2A33A"><rect x="214" y="48" width="18" height="72" rx="3"/><rect x="248" y="40" width="18" height="80" rx="3"/><rect x="282" y="34" width="18" height="86" rx="3"/></g>
+      <line x1="0" y1="121" x2="320" y2="121" stroke="#E3E9F1"/></svg>
+    <div class="al"><i>ALTA</i><span>Costo de batch-analytics-01 triplicó su promedio de 30 días</span></div>
+  </div>
+</div></div>
+
+<section id="problema"><div class="w prob">
+  <h2>El gasto cloud se descontrola sin que nadie lo note</h2>
+  <p class="sub">Las empresas que crecen en la nube suelen enfrentar los mismos problemas.</p>
+  <div class="g3">
+    <div class="card rv"><h3>Incrementos inesperados</h3><p>Un trabajo mal configurado o un pico de tráfico puede multiplicar la factura de un día para otro.</p></div>
+    <div class="card rv"><h3>Presupuestos sin seguimiento</h3><p>Sin una comparación constante, se descubre el sobrecosto cuando el mes ya terminó.</p></div>
+    <div class="card rv"><h3>Recursos desperdiciados</h3><p>Servidores casi sin uso y almacenamiento que crece sin control siguen cobrando cada mes.</p></div>
+  </div>
+</div></section>
+
+<section id="funciones" class="alt"><div class="w">
+  <h2>Todo lo que necesitas para controlar tu gasto</h2>
+  <p class="sub">Cinco módulos que trabajan juntos, de los datos a la decisión.</p>
+  <div class="g3">
+    <div class="card rv"><div class="ic" style="background:var(--blue)">▦</div><h3>Dashboard financiero</h3><p>Gasto total, consumo del presupuesto, comparación con el mes anterior y distribución por servicio en un vistazo.</p></div>
+    <div class="card rv"><div class="ic" style="background:var(--teal)">⇪</div><h3>Gestión de gastos</h3><p>Importa tus archivos CSV, consulta el histórico y filtra por periodo, servicio o recurso. Exporta cuando quieras.</p></div>
+    <div class="card rv"><div class="ic" style="background:var(--violet)">◔</div><h3>Gestión presupuestaria</h3><p>Define presupuestos mensuales por servicio y compáralos con el gasto real, con proyección a fin de mes.</p></div>
+    <div class="card rv"><div class="ic" style="background:var(--red)">⚠</div><h3>Detección de anomalías</h3><p>Análisis estadístico (Z-Score) que marca consumos atípicos con su severidad y los datos para entenderlos.</p></div>
+    <div class="card rv"><div class="ic" style="background:var(--amber)">✦</div><h3>Recomendaciones</h3><p>Identifica recursos infrautilizados y almacenamiento sin ciclo de vida, y estima el ahorro mensual posible.</p></div>
+    <div class="card rv" style="background:var(--navy);color:#fff;border:0"><h3 style="margin-top:6px">FinOps en la práctica</h3><p style="color:#C2D0E6">Visibilidad, optimización y responsabilidad sobre los costos cloud, alineadas con la gestión financiera de servicios TI.</p></div>
+  </div>
+</div></section>
+
+<section id="como"><div class="w">
+  <h2>Cómo funciona</h2>
+  <p class="sub">De un archivo CSV a decisiones informadas en tres pasos.</p>
+  <div class="steps">
+    <div class="st rv"><h3>Importa tus datos</h3><p>Sube el consumo diario y los presupuestos. Reimportar el mismo archivo no duplica nada.</p></div>
+    <div class="st rv"><h3>Analizamos por ti</h3><p>Un motor en Python y Pandas busca anomalías, evalúa presupuestos y calcula oportunidades de ahorro.</p></div>
+    <div class="st rv"><h3>Decide con claridad</h3><p>Revisa alertas, aplica recomendaciones y sigue la evolución de tu gasto en gráficos interactivos.</p></div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="w">
+  <h2>Construido con tecnología confiable</h2>
+  <p class="sub">Una arquitectura en tres capas, lista para crecer.</p>
+  <div class="tech"><span>Java · Spring Boot</span><span>Python · Pandas · FastAPI</span><span>PostgreSQL</span><span>HTML · CSS · JavaScript</span><span>Chart.js</span></div>
+</div></section>
+
+<section><div class="w"><div class="fin rv">
+  <h2>Toma el control de tu gasto en la nube</h2>
+  <p>Explora el dashboard con datos de ejemplo de NovaTech Solutions.</p>
+  <a href="login.html#ingresar" class="btn p">Ingresar al dashboard</a>
+</div></div></section>
+
+<footer>CloudSpend Sentinel · Proyecto académico de Gestión de Servicios TI · Datos simulados</footer>
+<script>
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('v'); io.unobserve(e.target); } }), {threshold: .15});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
